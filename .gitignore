@@ -4,6 +4,7 @@ node_modules/
 # Build de produção
 dist/
 dist-ssr/
+assets/
 
 # Logs
 *.log

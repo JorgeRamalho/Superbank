@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Relatório de Auditoria Completa — SuperBank</title>
+  <style>
+    @page { margin: 2cm 2.2cm; size: A4; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-size: 10.5pt;
+      line-height: 1.55;
+      color: #1a1a2e;
+      background: #fff;
+      max-width: 210mm;
+      margin: 0 auto;
+      padding: 1.5cm;
+    }
+    .cover {
+      page-break-after: always;
+      text-align: center;
+      padding: 4cm 1cm 2cm;
+      min-height: 26cm;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(160deg, #0b0b16 0%, #1c1a38 50%, #2a1d63 100%);
+      color: #f4f3ff;
+      margin: -1.5cm -1.5cm 0;
+      padding: 5cm 2cm;
+    }
+    .cover h1 { font-size: 2.4rem; font-weight: 800; margin-bottom: 0.5rem; letter-spacing: -0.02em; }
+    .cover .subtitle { font-size: 1.1rem; color: #c9c6e2; margin-bottom: 2rem; }
+    .cover .meta { font-size: 0.9rem; color: #8e8bb0; margin-top: 3rem; }
+    .cover .badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #8b6bff, #c04cfc);
+      padding: 0.4rem 1.2rem;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    h2 {
+      font-size: 1.35rem;
+      color: #2a1d63;
+      border-bottom: 2px solid #8b6bff;
+      padding-bottom: 0.4rem;
+      margin: 2rem 0 1rem;
+      page-break-after: avoid;
+    }
+    h3 { font-size: 1.05rem; color: #3d2d7a; margin: 1.2rem 0 0.6rem; page-break-after: avoid; }
+    h4 { font-size: 0.95rem; color: #555; margin: 0.8rem 0 0.4rem; }
+    p { margin-bottom: 0.6rem; text-align: justify; }
+    ul, ol { margin: 0.4rem 0 0.8rem 1.4rem; }
+    li { margin-bottom: 0.25rem; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.8rem 0 1.2rem;
+      font-size: 9.5pt;
+      page-break-inside: avoid;
+    }
+    th, td { border: 1px solid #ddd; padding: 0.45rem 0.6rem; text-align: left; }
+    th { background: #f0edf8; font-weight: 600; color: #2a1d63; }
+    tr:nth-child(even) { background: #faf9fc; }
+    .score-box {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+    .score-high { background: #d4edda; color: #155724; }
+    .score-mid { background: #fff3cd; color: #856404; }
+    .score-low { background: #f8d7da; color: #721c24; }
+    .toc { page-break-after: always; }
+    .toc ol { list-style: decimal; }
+    .toc li { margin-bottom: 0.35rem; }
+    .toc a { color: #3d2d7a; text-decoration: none; }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.8rem;
+      margin: 1rem 0;
+    }
+    .summary-card {
+      border: 1px solid #e0dce8;
+      border-radius: 8px;
+      padding: 0.8rem;
+      text-align: center;
+      background: #faf9fc;
+    }
+    .summary-card .num { font-size: 1.8rem; font-weight: 800; color: #8b6bff; }
+    .summary-card .lbl { font-size: 0.75rem; color: #666; text-transform: uppercase; letter-spacing: 0.05em; }
+    .note {
+      background: #f0edf8;
+      border-left: 4px solid #8b6bff;
+      padding: 0.7rem 1rem;
+      margin: 0.8rem 0;
+      font-size: 9.5pt;
+    }
+    .warning {
+      background: #fff8e6;
+      border-left: 4px solid #f5c66b;
+      padding: 0.7rem 1rem;
+      margin: 0.8rem 0;
+      font-size: 9.5pt;
+    }
+    .page-break { page-break-before: always; }
+    .footer-note {
+      margin-top: 2rem;
+      padding-top: 0.8rem;
+      border-top: 1px solid #ddd;
+      font-size: 8.5pt;
+      color: #888;
+      text-align: center;
+    }
+    code { background: #f4f4f8; padding: 0.1rem 0.35rem; border-radius: 3px; font-size: 9pt; }
+    .color-swatch {
+      display: inline-block;
+      width: 14px; height: 14px;
+      border-radius: 3px;
+      vertical-align: middle;
+      margin-right: 4px;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+
+<!-- CAPA -->
+<div class="cover">
+  <div class="badge">Auditoria Completa</div>
+  <h1>SuperBank</h1>
+  <p class="subtitle">Relatório de Auditoria Técnica, UX/UI, SEO e Estrutura de Projeto</p>
+  <p style="font-size: 0.95rem; color: #a78bff; margin-top: 1rem;">"Seu dinheiro, com brilho próprio."</p>
+  <div class="meta">
+    <p><strong>URL auditada:</strong> http://127.0.0.1:5502/Superbank/index.html</p>
+    <p><strong>Data:</strong> 07 de agosto de 2026</p>
+    <p><strong>Ferramenta:</strong> Playwright (varredura automatizada + análise manual)</p>
+    <p><strong>Versão do projeto:</strong> 1.0.0</p>
+  </div>
+</div>
+
+<!-- SUMÁRIO -->
+<div class="toc">
+  <h2>Sumário</h2>
+  <ol>
+    <li><a href="#resumo">Resumo Executivo</a></li>
+    <li><a href="#estrutura">Estrutura e Organização do Projeto</a></li>
+    <li><a href="#seo">SEO e Metadados</a></li>
+    <li><a href="#usabilidade">Usabilidade e Experiência do Usuário</a></li>
+    <li><a href="#responsividade">Responsividade</a></li>
+    <li><a href="#layout">Layout e Composição Visual</a></li>
+    <li><a href="#identidade">Identidade Visual e Branding</a></li>
+    <li><a href="#tipografia">Tipografia e Texto</a></li>
+    <li><a href="#mercado">Conceitos e Estratégia de Mercado</a></li>
+    <li><a href="#performance">Performance e Acessibilidade</a></li>
+    <li><a href="#formulario">Formulário de Conversão</a></li>
+    <li><a href="#recomendacoes">Recomendações Prioritárias</a></li>
+    <li><a href="#conclusao">Conclusão</a></li>
+  </ol>
+</div>
+
+<!-- 1. RESUMO EXECUTIVO -->
+<h2 id="resumo">1. Resumo Executivo</h2>
+
+<p>O <strong>SuperBank</strong> é uma landing page de inauguração para um banco digital fictício, desenvolvida com React 18 + Vite. O projeto apresenta identidade visual sofisticada, copywriting persuasivo e um funil de conversão centrado em cupons de desconto. A auditoria foi realizada via varredura automatizada com Playwright e análise manual do código-fonte.</p>
+
+<div class="summary-grid">
+  <div class="summary-card"><div class="num">8.2</div><div class="lbl">Nota Geral /10</div></div>
+  <div class="summary-card"><div class="num">7.5</div><div class="lbl">SEO /10</div></div>
+  <div class="summary-card"><div class="num">9.0</div><div class="lbl">UI/Design /10</div></div>
+  <div class="summary-card"><div class="num">8.5</div><div class="lbl">Usabilidade /10</div></div>
+  <div class="summary-card"><div class="num">8.8</div><div class="lbl">Responsividade /10</div></div>
+  <div class="summary-card"><div class="num">7.0</div><div class="lbl">Acessibilidade /10</div></div>
+</div>
+
+<table>
+  <tr><th>Dimensão</th><th>Nota</th><th>Status</th></tr>
+  <tr><td>Identidade Visual</td><td><span class="score-box score-high">9.2/10</span></td><td>Excelente — paleta coesa, gradientes premium</td></tr>
+  <tr><td>Layout e Composição</td><td><span class="score-box score-high">8.8/10</span></td><td>Muito bom — hierarquia clara, seções bem definidas</td></tr>
+  <tr><td>Tipografia</td><td><span class="score-box score-high">9.0/10</span></td><td>Excelente — Sora + Inter, escala harmônica</td></tr>
+  <tr><td>SEO On-Page</td><td><span class="score-box score-mid">7.5/10</span></td><td>Bom — faltam og:image, JSON-LD, canonical</td></tr>
+  <tr><td>Usabilidade</td><td><span class="score-box score-high">8.5/10</span></td><td>Muito bom — CTAs claros, navegação âncora</td></tr>
+  <tr><td>Responsividade</td><td><span class="score-box score-high">8.8/10</span></td><td>Muito bom — 3 breakpoints, sem overflow horizontal</td></tr>
+  <tr><td>Estratégia de Mercado</td><td><span class="score-box score-high">8.0/10</span></td><td>Bom — posicionamento premium, urgência de inauguração</td></tr>
+  <tr><td>Performance</td><td><span class="score-box score-high">8.5/10</span></td><td>Rápido — DCL ~170ms, 460 elementos DOM</td></tr>
+  <tr><td>Acessibilidade</td><td><span class="score-box score-mid">7.0/10</span></td><td>Razoável — H1 único, mas links placeholder e marquee sem leitores</td></tr>
+  <tr><td>Estrutura de Código</td><td><span class="score-box score-mid">7.8/10</span></td><td>Bom — componentizado, mas Git aninhado e build em assets/</td></tr>
+</table>
+
+<!-- 2. ESTRUTURA -->
+<h2 id="estrutura" class="page-break">2. Estrutura e Organização do Projeto</h2>
+
+<h3>2.1 Mapa de diretórios</h3>
+<pre style="background:#f4f4f8;padding:1rem;border-radius:6px;font-size:8.5pt;line-height:1.4;overflow-x:auto;">
+Projeto-SuperBank/                 ← Raiz do workspace
+├── docs/                          ← Documentação profissional (nova)
+│   ├── auditoria/                 ← Este relatório
+│   ├── estrutura/                 ← Mapas e planos
+│   └── assets/                    ← Recursos visuais
+└── Superbank/                     ← Aplicação principal
+    ├── index.html                 ← Entrada HTML + SEO
+    ├── package.json               ← React 18 + Vite 5
+    ├── vite.config.js             ← Build → assets/
+    ├── src/                       ← Código-fonte React
+    │   ├── App.jsx, main.jsx, hooks.js, styles.css
+    │   └── components/ (7 arquivos)
+    ├── assets/                    ← Build de produção
+    ├── public/                    ← favicon.svg
+    └── node_modules/
+</pre>
+
+<h3>2.2 Contexto externo</h3>
+<p>O projeto está em <code>j:\area de trabalho\Fron_End\Projetos\Projeto-SuperBank\</code>, dentro de um portfólio com ~55 projetos front-end. Projetos relacionados no mesmo ecossistema: <strong>Projeto-BancoYona</strong>, <strong>Projeto-VivaPay</strong>, <strong>Projeto-MundialCard</strong>.</p>
+
+<h3>2.3 Stack tecnológica</h3>
+<table>
+  <tr><th>Tecnologia</th><th>Versão</th><th>Função</th></tr>
+  <tr><td>React</td><td>18.3.1</td><td>Framework UI</td></tr>
+  <tr><td>Vite</td><td>5.4.10</td><td>Bundler e dev server</td></tr>
+  <tr><td>CSS puro</td><td>—</td><td>Design system com variáveis CSS</td></tr>
+  <tr><td>SVG inline</td><td>—</td><td>Ícones, logo, avatares (zero dependências de imagem)</td></tr>
+</table>
+
+<h3>2.4 Problemas estruturais identificados</h3>
+<div class="warning">
+  <strong>⚠ Git aninhado:</strong> O repositório Git está em <code>Superbank/.git</code> em vez da raiz <code>Projeto-SuperBank/</code>. Isso impede versionar a pasta <code>docs/</code> junto com a aplicação.
+</div>
+<div class="warning">
+  <strong>⚠ Build em assets/ ignorado:</strong> O <code>.gitignore</code> ignora <code>assets/</code>, mas o site em produção local depende dessa pasta. Recomenda-se CI/CD para gerar o build automaticamente.
+</div>
+
+<!-- 3. SEO -->
+<h2 id="seo" class="page-break">3. SEO e Metadados</h2>
+
+<h3>3.1 Resultados da varredura Playwright</h3>
+<table>
+  <tr><th>Elemento</th><th>Status</th><th>Valor / Observação</th></tr>
+  <tr><td>&lt;title&gt;</td><td><span class="score-box score-high">✓</span></td><td>SuperBank · Banco Digital — Cupons de Inauguração (49 chars)</td></tr>
+  <tr><td>meta description</td><td><span class="score-box score-high">✓</span></td><td>124 caracteres — dentro do ideal (120-160)</td></tr>
+  <tr><td>lang="pt-BR"</td><td><span class="score-box score-high">✓</span></td><td>Correto</td></tr>
+  <tr><td>og:title</td><td><span class="score-box score-high">✓</span></td><td>SuperBank · Seu dinheiro, com brilho próprio</td></tr>
+  <tr><td>og:description</td><td><span class="score-box score-high">✓</span></td><td>Presente</td></tr>
+  <tr><td>og:type</td><td><span class="score-box score-high">✓</span></td><td>website</td></tr>
+  <tr><td>og:image</td><td><span class="score-box score-low">✗</span></td><td><strong>Ausente</strong> — compartilhamento social sem preview</td></tr>
+  <tr><td>twitter:card</td><td><span class="score-box score-low">✗</span></td><td><strong>Ausente</strong></td></tr>
+  <tr><td>canonical</td><td><span class="score-box score-low">✗</span></td><td><strong>Ausente</strong></td></tr>
+  <tr><td>robots</td><td><span class="score-box score-low">✗</span></td><td><strong>Ausente</strong></td></tr>
+  <tr><td>JSON-LD</td><td><span class="score-box score-low">✗</span></td><td><strong>Ausente</strong> — sem dados estruturados</td></tr>
+  <tr><td>favicon</td><td><span class="score-box score-high">✓</span></td><td>SVG em ./public/favicon.svg</td></tr>
+  <tr><td>theme-color</td><td><span class="score-box score-high">✓</span></td><td>#0b0b16</td></tr>
+  <tr><td>H1 único</td><td><span class="score-box score-high">✓</span></td><td>"Seu dinheiro, com brilho próprio."</td></tr>
+  <tr><td>Hierarquia H2-H4</td><td><span class="score-box score-high">✓</span></td><td>5× H2, 7× H3, 3× H4 — estrutura semântica correta</td></tr>
+  <tr><td>preconnect fonts</td><td><span class="score-box score-high">✓</span></td><td>Google Fonts com preconnect</td></tr>
+</table>
+
+<h3>3.2 Estrutura de headings</h3>
+<table>
+  <tr><th>Tag</th><th>Texto</th></tr>
+  <tr><td>H1</td><td>Seu dinheiro, com brilho próprio.</td></tr>
+  <tr><td>H2</td><td>Um banco completo, pensado nos mínimos detalhes</td></tr>
+  <tr><td>H2</td><td>Um cartão à altura do seu estilo</td></tr>
+  <tr><td>H2</td><td>Seu dinheiro protegido por tecnologia de nível bancário</td></tr>
+  <tr><td>H2</td><td>Histórias de quem já tem brilho próprio</td></tr>
+  <tr><td>H2</td><td>Cadastre-se e ganhe cupons exclusivos</td></tr>
+  <tr><td>H3</td><td>Cashback de verdade, Pix instantâneo, Investimentos, Cartão metálico, Sem IOF, Controle total</td></tr>
+</table>
+
+<!-- 4. USABILIDADE -->
+<h2 id="usabilidade" class="page-break">4. Usabilidade e Experiência do Usuário</h2>
+
+<h3>4.1 Navegação</h3>
+<ul>
+  <li><strong>Navbar fixa</strong> com efeito glass ao scroll — feedback visual excelente</li>
+  <li><strong>Âncoras internas</strong> (#beneficios, #cartao, #seguranca, #depoimentos, #cupom) — navegação fluida</li>
+  <li><strong>Menu mobile</strong> com botão hambúrguer (visível em &lt;680px) e aria-expanded</li>
+  <li><strong>CTAs duplicados</strong> — "Quero meu cupom" aparece na navbar, hero e showcase (boa estratégia de conversão)</li>
+</ul>
+
+<h3>4.2 Fluxo de conversão</h3>
+<ol>
+  <li>Hero → captura atenção com cartão 3D e urgência ("vagas limitadas")</li>
+  <li>Marquee → reforço de confiança (BACEN, criptografia, Pix)</li>
+  <li>Stats → prova social numérica (38 mil, 4.9 estrelas)</li>
+  <li>Features → benefícios tangíveis</li>
+  <li>Testimonials → prova social qualitativa</li>
+  <li>Formulário → conversão final com cupom personalizado</li>
+</ol>
+
+<h3>4.3 Pontos de atenção</h3>
+<table>
+  <tr><th>Item</th><th>Severidade</th><th>Descrição</th></tr>
+  <tr><td>Links do footer</td><td>Média</td><td>12 links apontam para "#" (sem destino real)</td></tr>
+  <tr><td>Política de Privacidade</td><td>Alta</td><td>Link para #privacidade não existe na página</td></tr>
+  <tr><td>Botão "Entrar"</td><td>Baixa</td><td>Leva ao formulário de cupom, não a login</td></tr>
+  <tr><td>Marquee</td><td>Baixa</td><td>aria-hidden="true" — correto para decorativo, mas conteúdo informativo é perdido para leitores de tela</td></tr>
+</table>
+
+<h3>4.4 Microinterações</h3>
+<ul>
+  <li>Scroll reveal com IntersectionObserver (threshold 0.15)</li>
+  <li>Count-up animado nas estatísticas (38 mil, 4.9, 110%)</li>
+  <li>Cartão 3D com animação float e shine</li>
+  <li>Hover em botões com translateY(-3px) e glow</li>
+  <li>Validação de formulário em tempo real com feedback visual</li>
+  <li>prefers-reduced-motion respeitado em animações</li>
+</ul>
+
+<!-- 5. RESPONSIVIDADE -->
+<h2 id="responsividade" class="page-break">5. Responsividade</h2>
+
+<h3>5.1 Breakpoints testados</h3>
+<table>
+  <tr><th>Viewport</th><th>Largura</th><th>Resultado</th></tr>
+  <tr><td>Desktop</td><td>1920px</td><td><span class="score-box score-high">✓ OK</span> — grid 2 colunas no hero, 3-4 colunas em features</td></tr>
+  <tr><td>Tablet</td><td>768px</td><td><span class="score-box score-high">✓ OK</span> — grids adaptam para 2 colunas, hero centralizado</td></tr>
+  <tr><td>Mobile</td><td>375px</td><td><span class="score-box score-high">✓ OK</span> — coluna única, menu hambúrguer, sem overflow horizontal</td></tr>
+</table>
+
+<h3>5.2 Media queries no CSS</h3>
+<table>
+  <tr><th>Breakpoint</th><th>Alterações principais</th></tr>
+  <tr><td>max-width: 980px</td><td>Hero 1 coluna, stats 2×2, features 2 colunas, footer 2 colunas</td></tr>
+  <tr><td>max-width: 680px</td><td>Menu mobile, features 1 coluna, form 1 coluna, footer 1 coluna</td></tr>
+  <tr><td>max-width: 540px</td><td>Stats compactos, chips reposicionados, CTAs full-width</td></tr>
+</table>
+
+<h3>5.3 Teste de overflow (Playwright — 375px)</h3>
+<div class="note">
+  <strong>Resultado:</strong> bodyScrollWidth = 364px, windowWidth = 375px → <strong>sem overflow horizontal</strong>. Correção anterior dos chips do cartão em telas pequenas está funcionando.
+</div>
+
+<!-- 6. LAYOUT -->
+<h2 id="layout">6. Layout e Composição Visual</h2>
+
+<h3>6.1 Seções da página (ordem de aparição)</h3>
+<table>
+  <tr><th>#</th><th>Seção</th><th>ID</th><th>Função</th></tr>
+  <tr><td>1</td><td>Navbar</td><td>—</td><td>Navegação fixa + CTAs</td></tr>
+  <tr><td>2</td><td>Hero</td><td>#top</td><td>Proposta de valor + cartão 3D</td></tr>
+  <tr><td>3</td><td>Marquee</td><td>—</td><td>Faixa de confiança rolante</td></tr>
+  <tr><td>4</td><td>Estatísticas</td><td>—</td><td>Números de impacto (count-up)</td></tr>
+  <tr><td>5</td><td>Benefícios</td><td>#beneficios</td><td>Grid 3×2 de features</td></tr>
+  <tr><td>6</td><td>Showcase Cartão</td><td>#cartao</td><td>Destaque do cartão metálico</td></tr>
+  <tr><td>7</td><td>Segurança</td><td>#seguranca</td><td>Badges de confiança + escudo</td></tr>
+  <tr><td>8</td><td>Depoimentos</td><td>#depoimentos</td><td>3 testimonials com avatares</td></tr>
+  <tr><td>9</td><td>Formulário Cupom</td><td>#cupom</td><td>Conversão principal</td></tr>
+  <tr><td>10</td><td>Footer</td><td>—</td><td>Links institucionais + social</td></tr>
+</table>
+
+<h3>6.2 Princípios de design aplicados</h3>
+<ul>
+  <li><strong>Glassmorphism</strong> — cards com backdrop-filter blur e bordas translúcidas</li>
+  <li><strong>Gradient mesh</strong> — fundo animado com radiais violeta/magenta/dourado</li>
+  <li><strong>Profundidade 3D</strong> — cartão de crédito com perspective e rotateY</li>
+  <li><strong>Ritmo vertical</strong> — padding clamp(4.5rem, 9vw, 8rem) entre seções</li>
+  <li><strong>Container max-width</strong> — 1180px centralizado</li>
+</ul>
+
+<!-- 7. IDENTIDADE VISUAL -->
+<h2 id="identidade" class="page-break">7. Identidade Visual e Branding</h2>
+
+<h3>7.1 Paleta de cores</h3>
+<table>
+  <tr><th>Token CSS</th><th>Hex</th><th>Uso</th></tr>
+  <tr><td><span class="color-swatch" style="background:#07060f"></span>--ink-900</td><td>#07060f</td><td>Fundo mais escuro</td></tr>
+  <tr><td><span class="color-swatch" style="background:#0b0b16"></span>--ink-800</td><td>#0b0b16</td><td>Fundo principal / theme-color</td></tr>
+  <tr><td><span class="color-swatch" style="background:#8b6bff"></span>--violet</td><td>#8b6bff</td><td>Cor primária da marca</td></tr>
+  <tr><td><span class="color-swatch" style="background:#c04cfc"></span>--magenta</td><td>#c04cfc</td><td>Destaque / gradiente</td></tr>
+  <tr><td><span class="color-swatch" style="background:#f5c66b"></span>--gold</td><td>#f5c66b</td><td>CTAs primários / requinte</td></tr>
+  <tr><td><span class="color-swatch" style="background:#57e6bf"></span>--mint</td><td>#57e6bf</td><td>Segurança / confiança</td></tr>
+  <tr><td><span class="color-swatch" style="background:#f4f3ff"></span>--text-hi</td><td>#f4f3ff</td><td>Títulos</td></tr>
+  <tr><td><span class="color-swatch" style="background:#c9c6e2"></span>--text</td><td>#c9c6e2</td><td>Corpo de texto</td></tr>
+  <tr><td><span class="color-swatch" style="background:#8e8bb0"></span>--text-mut</td><td>#8e8bb0</td><td>Texto secundário</td></tr>
+</table>
+
+<h3>7.2 Gradientes da marca</h3>
+<ul>
+  <li><strong>--grad-brand:</strong> violeta → magenta → dourado (135deg)</li>
+  <li><strong>--grad-text:</strong> lilás → roxo → dourado (texto com background-clip)</li>
+  <li><strong>--grad-card:</strong> índigo → roxo → magenta (cartão de crédito)</li>
+  <li><strong>--grad-gold:</strong> dourado → dourado escuro (botões CTA)</li>
+</ul>
+
+<h3>7.3 Posicionamento de marca</h3>
+<table>
+  <tr><th>Atributo</th><th>Valor</th></tr>
+  <tr><td>Nome</td><td>SuperBank</td></tr>
+  <tr><td>Slogan</td><td>"Seu dinheiro, com brilho próprio."</td></tr>
+  <tr><td>Tom de voz</td><td>Premium, confiante, acessível</td></tr>
+  <tr><td>Público-alvo</td><td>Jovens adultos 25-40, classe média-alta, early adopters</td></tr>
+  <tr><td>Diferencial</td><td>Requinte visual + zero tarifas + cashback real</td></tr>
+  <tr><td>Logo</td><td>Monograma SVG inline (spark/raio estilizado)</td></tr>
+</table>
+
+<!-- 8. TIPOGRAFIA -->
+<h2 id="tipografia">8. Tipografia e Estrutura de Texto</h2>
+
+<h3>8.1 Famílias tipográficas</h3>
+<table>
+  <tr><th>Fonte</th><th>Pesos</th><th>Uso</th></tr>
+  <tr><td><strong>Sora</strong></td><td>300-800</td><td>Títulos (h1-h4), botões, eyebrow, números</td></tr>
+  <tr><td><strong>Inter</strong></td><td>300-700</td><td>Corpo de texto, labels, parágrafos</td></tr>
+</table>
+
+<h3>8.2 Escala tipográfica</h3>
+<table>
+  <tr><th>Classe</th><th>Tamanho</th><th>Uso</th></tr>
+  <tr><td>.display</td><td>clamp(2.6rem, 6.4vw, 5rem)</td><td>H1 principal</td></tr>
+  <tr><td>h2 (section-head)</td><td>clamp(1.9rem, 4vw, 3rem)</td><td>Títulos de seção</td></tr>
+  <tr><td>h3 (feature)</td><td>1.18rem</td><td>Títulos de cards</td></tr>
+  <tr><td>.hero-sub</td><td>1.15rem</td><td>Subtítulo do hero</td></tr>
+  <tr><td>.eyebrow</td><td>0.78rem, uppercase, tracking 0.18em</td><td>Rótulos de seção</td></tr>
+  <tr><td>body</td><td>~16px (padrão)</td><td>Texto corrido</td></tr>
+</table>
+
+<h3>8.3 Copywriting — análise</h3>
+<ul>
+  <li><strong>Headline:</strong> Metáfora visual ("brilho próprio") — memorável e alinhada à identidade</li>
+  <li><strong>Urgência:</strong> "Inauguração · vagas limitadas" — escassez artificial eficaz</li>
+  <li><strong>Benefícios:</strong> Linguagem direta e quantificada ("5% cashback", "110% CDI", "0 tarifas")</li>
+  <li><strong>Prova social:</strong> "+38 mil pessoas", depoimentos com nome/cidade/profissão</li>
+  <li><strong>CTA:</strong> Verbos de ação ("Resgatar", "Garantir", "Quero") — tom de posse</li>
+</ul>
+
+<!-- 9. MERCADO -->
+<h2 id="mercado" class="page-break">9. Conceitos e Estratégia de Mercado</h2>
+
+<h3>9.1 Modelo de negócio</h3>
+<p>Landing page de <strong>pré-lançamento</strong> (waitlist) com incentivo de cupom. Modelo similar a Nubank (lista de espera 2014), C6 Bank (ofertas de inauguração) e bancos digitais em fase de aquisição.</p>
+
+<h3>9.2 Proposta de valor</h3>
+<table>
+  <tr><th>Pilar</th><th>Promessa</th><th>Evidência na página</th></tr>
+  <tr><td>Economia</td><td>Zero tarifas</td><td>Stat "0 tarifas escondidas"</td></tr>
+  <tr><td>Retorno</td><td>Cashback + rendimento</td><td>"5% cashback", "110% CDI"</td></tr>
+  <tr><td>Status</td><td>Cartão metálico premium</td><td>Showcase 3D, "18g acabamento fosco"</td></tr>
+  <tr><td>Conveniência</td><td>Pix instantâneo, app rápido</td><td>Features + depoimentos</td></tr>
+  <tr><td>Segurança</td><td>BACEN, AES-256, PCI-DSS</td><td>Seção dedicada + badges</td></tr>
+  <tr><td>Exclusividade</td><td>Cupons de inauguração</td><td>Formulário + ticket 30% OFF</td></tr>
+</table>
+
+<h3>9.3 Funil de marketing</h3>
+<ol>
+  <li><strong>Awareness:</strong> SEO + compartilhamento social (og tags parciais)</li>
+  <li><strong>Interesse:</strong> Hero visual + marquee de confiança</li>
+  <li><strong>Consideração:</strong> Features + depoimentos + segurança</li>
+  <li><strong>Conversão:</strong> Formulário com cupom personalizado</li>
+  <li><strong>Retenção:</strong> localStorage (leads) — precisa de CRM real</li>
+</ol>
+
+<h3>9.4 Benchmark competitivo</h3>
+<table>
+  <tr><th>Aspecto</th><th>SuperBank</th><th>Nubank</th><th>Inter</th><th>C6 Bank</th></tr>
+  <tr><td>Visual premium</td><td>★★★★★</td><td>★★★☆☆</td><td>★★★☆☆</td><td>★★★★☆</td></tr>
+  <tr><td>Conversão (form)</td><td>★★★★☆</td><td>★★★★★</td><td>★★★★☆</td><td>★★★☆☆</td></tr>
+  <tr><td>Prova social</td><td>★★★★☆</td><td>★★★★★</td><td>★★★★☆</td><td>★★★☆☆</td></tr>
+  <tr><td>SEO</td><td>★★★☆☆</td><td>★★★★★</td><td>★★★★☆</td><td>★★★★☆</td></tr>
+</table>
+
+<!-- 10. PERFORMANCE -->
+<h2 id="performance" class="page-break">10. Performance e Acessibilidade</h2>
+
+<h3>10.1 Métricas (Playwright)</h3>
+<table>
+  <tr><th>Métrica</th><th>Valor</th><th>Avaliação</th></tr>
+  <tr><td>DOM Content Loaded</td><td>~170ms</td><td><span class="score-box score-high">Excelente</span></td></tr>
+  <tr><td>Load Complete</td><td>~208ms</td><td><span class="score-box score-high">Excelente</span></td></tr>
+  <tr><td>Elementos DOM</td><td>460</td><td><span class="score-box score-high">Leve</span></td></tr>
+  <tr><td>Transfer Size (HTML)</td><td>3.168 bytes</td><td><span class="score-box score-high">Mínimo</span></td></tr>
+  <tr><td>Imagens externas</td><td>0 (SVG inline)</td><td><span class="score-box score-high">Ótimo</span></td></tr>
+</table>
+
+<h3>10.2 Acessibilidade</h3>
+<table>
+  <tr><th>Item</th><th>Status</th></tr>
+  <tr><td>H1 único</td><td><span class="score-box score-high">✓</span></td></tr>
+  <tr><td>Imagens com alt</td><td><span class="score-box score-high">✓</span> (7/7 avatares)</td></tr>
+  <tr><td>Labels em inputs</td><td><span class="score-box score-high">✓</span> (htmlFor + label)</td></tr>
+  <tr><td>aria-invalid em erros</td><td><span class="score-box score-high">✓</span></td></tr>
+  <tr><td>aria-label em botões sociais</td><td><span class="score-box score-high">✓</span></td></tr>
+  <tr><td>aria-expanded no menu</td><td><span class="score-box score-high">✓</span></td></tr>
+  <tr><td>prefers-reduced-motion</td><td><span class="score-box score-high">✓</span></td></tr>
+  <tr><td>Contraste texto/fundo</td><td><span class="score-box score-mid">~</span> Variável — texto mutado pode falhar WCAG AA</td></tr>
+  <tr><td>Skip navigation</td><td><span class="score-box score-low">✗</span> Ausente</td></tr>
+  <tr><td>Focus visible customizado</td><td><span class="score-box score-low">✗</span> Usa outline padrão do browser</td></tr>
+</table>
+
+<h3>10.3 Validação do formulário (teste Playwright)</h3>
+<div class="note">
+  Ao submeter o formulário vazio, <strong>6 mensagens de erro</strong> foram exibidas corretamente (nome, nascimento, telefone, cidade, email, endereço). A validação de consentimento LGPD também funciona.
+</div>
+
+<!-- 11. FORMULÁRIO -->
+<h2 id="formulario">11. Formulário de Conversão</h2>
+
+<table>
+  <tr><th>Campo</th><th>Tipo</th><th>Validação</th><th>autoComplete</th></tr>
+  <tr><td>Nome completo</td><td>text</td><td>min 3 chars</td><td>name</td></tr>
+  <tr><td>Data de nascimento</td><td>date</td><td>18+ anos, max 120</td><td>bday</td></tr>
+  <tr><td>Telefone</td><td>tel</td><td>máscara (11) 99999-9999</td><td>tel</td></tr>
+  <tr><td>Cidade</td><td>text</td><td>min 2 chars</td><td>address-level2</td></tr>
+  <tr><td>E-mail</td><td>email</td><td>regex padrão</td><td>email</td></tr>
+  <tr><td>Endereço</td><td>text</td><td>min 5 chars</td><td>street-address</td></tr>
+  <tr><td>Consentimento LGPD</td><td>checkbox</td><td>obrigatório</td><td>—</td></tr>
+</table>
+
+<p><strong>Pós-conversão:</strong> Gera cupom personalizado (SUPERBANK-{NOME}{4 dígitos}) e salva lead em <code>localStorage</code> (chave: <code>superbank_leads</code>).</p>
+
+<!-- 12. RECOMENDAÇÕES -->
+<h2 id="recomendacoes" class="page-break">12. Recomendações Prioritárias</h2>
+
+<h3>🔴 Prioridade Alta</h3>
+<ol>
+  <li>Adicionar <code>og:image</code> e <code>twitter:card</code> para compartilhamento social</li>
+  <li>Criar seção/página de Política de Privacidade real (#privacidade)</li>
+  <li>Mover repositório Git para a raiz do workspace</li>
+  <li>Conectar formulário a backend/CRM (substituir localStorage)</li>
+</ol>
+
+<h3>🟡 Prioridade Média</h3>
+<ol>
+  <li>Adicionar JSON-LD (schema.org/FinancialService)</li>
+  <li>Adicionar <code>link rel="canonical"</code></li>
+  <li>Implementar Google Analytics / Plausible para métricas reais</li>
+  <li>Adicionar skip-navigation link para acessibilidade</li>
+  <li>Revisar contraste de --text-mut (#8e8bb0) sobre --ink-800</li>
+</ol>
+
+<h3>🟢 Prioridade Baixa</h3>
+<ol>
+  <li>Adicionar sitemap.xml e robots.txt</li>
+  <li>Implementar PWA (service worker + manifest)</li>
+  <li>Migrar para TypeScript</li>
+  <li>Adicionar testes automatizados (Vitest + Playwright E2E)</li>
+  <li>Padronizar nome da pasta (Superbank → superbank)</li>
+</ol>
+
+<!-- 13. CONCLUSÃO -->
+<h2 id="conclusao">13. Conclusão</h2>
+
+<p>O projeto <strong>SuperBank</strong> demonstra alto nível de execução visual e técnica para uma landing page de banco digital. A identidade visual é coesa e diferenciada, o copywriting é persuasivo e o funil de conversão está bem estruturado. Os principais gaps estão em <strong>SEO social</strong> (og:image), <strong>compliance LGPD</strong> (política de privacidade) e <strong>infraestrutura</strong> (Git na raiz, backend para leads).</p>
+
+<p>Com as recomendações de prioridade alta implementadas, o projeto estará pronto para deploy em produção com potencial real de captura de leads.</p>
+
+<div class="note">
+  <strong>Nota geral: 8.2/10</strong> — Projeto de alta qualidade visual e técnica, com oportunidades claras de melhoria em SEO social, acessibilidade e infraestrutura de dados.
+</div>
+
+<div class="footer-note">
+  <p>Relatório gerado automaticamente em 07/08/2026 · Auditoria SuperBank v1.0</p>
+  <p>Ferramentas: Playwright MCP, análise estática de código-fonte, revisão manual de design</p>
+  <p>Documentação complementar: docs/estrutura/MAPA-PROJETO.md · docs/estrutura/PLANO-ORGANIZACAO.md</p>
+</div>
+
+</body>
+</html>
